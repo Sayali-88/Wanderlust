@@ -23,24 +23,3 @@ window.addEventListener("load", function () {
 });
 
 
-// document.addEventListener("DOMContentLoaded", function () {
-//   console.log("JS Loaded");
-
-//   const form = document.querySelector(".needs-validation");
-
-//   console.log("Form Found:", form);
-
-//   if (form) {
-//     form.addEventListener("submit", function (event) {
-//       console.log("Submit Triggered");
-
-//       if (!form.checkValidity()) {
-//         console.log("Form Invalid - Preventing");
-//         event.preventDefault();
-//         event.stopPropagation();
-//       }
-
-//       form.classList.add("was-validated");
-//     });
-//   }
-// });
