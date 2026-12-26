@@ -11,11 +11,18 @@ const upload = multer({ storage });
 
 router.route("/")
   .get( wrapAsync(listingController.index))
-  .post
-  (isLoggedIn,
-    upload.single('listing[image]'),
-    validateListing, 
-    wrapAsync(listingController.createListing) 
+  .post(
+  isLoggedIn,
+  upload.single('listing[image]'),
+  (req, res, next) => {
+    if (!req.file) {
+      req.flash("error", "Please upload a listing image.");
+      return res.redirect("/listings/new");
+    }
+    next();
+  },
+  validateListing,
+  wrapAsync(listingController.createListing)
 );
 
 

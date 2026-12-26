@@ -1,4 +1,3 @@
-
 const Joi = require('joi');
 
 module.exports.listingSchema = Joi.object ({
@@ -12,9 +11,14 @@ module.exports.listingSchema = Joi.object ({
     }).required()
 });
 
+
 module.exports.reviewSchema = Joi.object({
     review: Joi.object({
-        rating : Joi.number().required().min(1).max(5),
-        comment : Joi.string().required(),
+        rating: Joi.number().required().min(1).max(5),
+        comment: Joi.string().trim().required().messages({
+            "string.empty": "Please enter a valid review.",
+            "any.required": "Please enter a valid review."
+        })
     }).required()
-})
+});
+
